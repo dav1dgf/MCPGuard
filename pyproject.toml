@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]   # 77: SPDX `license` string (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpguard"
+version = "2.0.0"
+description = "Reverse proxy for Model Context Protocol servers that blocks tool poisoning, prompt injection and data exfiltration"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"   # asyncio Task.uncancel (stdio signal handling)
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.29,<1",   # 0.29: Server.capture_signals, timeout_graceful_shutdown
+    "httpx>=0.27,<1",
+    "pyyaml>=6.0,<7",
+    "python-dotenv>=1.0,<2",
+    "jsonschema>=4.20,<5",
+    "referencing>=0.30,<1",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX",
+    "Operating System :: MacOS",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "mcp>=2.3", "pyflakes"]   # mcp: the official SDK, for interop tests
+eval = ["groq>=0.11"]   # optional: the evaluation harness uses the Groq SDK
+
+[project.scripts]
+mcpguard = "mcpguard.__main__:main"
+
+[tool.setuptools]
+packages = ["mcpguard"]
+
+[tool.setuptools.package-data]
+mcpguard = ["static/*"]

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Local configuration and secrets
+.env
+.idea/
+.vscode/
+.claude/
+
+# Runtime state written by the proxy
+state.json
+state.*.json
+judge_cache.json
+flow_state.jsonl
+.cache/

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCPGuard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="flex items-center justify-between px-5 py-3 border-b border-[#1f1f24]">
+  <div class="flex items-center gap-3">
+    <div class="w-7 h-7 rounded bg-gradient-to-br from-emerald-400 to-cyan-500"></div>
+    <div class="font-semibold tracking-tight">MCPGuard</div>
+    <span class="badge b-grey mono" id="statusBadge">connecting</span>
+  </div>
+  <div class="mono text-xs flex items-center gap-5 text-slate-400">
+    <span>msgs <span id="stat-msgs" class="text-slate-100 font-semibold">0</span></span>
+    <span>tools <span id="stat-tools" class="text-slate-100 font-semibold">0</span></span>
+    <span>alerts <span id="stat-alerts" class="text-amber-400 font-semibold">0</span></span>
+    <span>blocked <span id="stat-blocked" class="text-red-400 font-semibold">0</span></span>
+  </div>
+</header>
+
+<div id="integrityBanner" class="integrity hidden">
+  <span><strong>State file integrity lost.</strong> <span id="integrityText"></span>
+  Every new or changed tool needs operator approval until you clear this.</span>
+  <button id="clearIntegrity" class="act act-allow">acknowledge and clear</button>
+</div>
+
+<main class="flex-1 grid grid-cols-12 gap-3 p-3 min-h-0">
+
+  <section class="col-span-3 panel flex flex-col min-h-0">
+    <div class="px-4 py-3 border-b border-[#1f1f24] text-xs uppercase tracking-wider text-slate-500">Servers &amp; Tools</div>
+    <div id="serversList" class="overflow-y-auto scroll p-2 text-sm flex-1"></div>
+  </section>
+
+  <section class="col-span-5 panel flex flex-col min-h-0">
+    <div class="px-4 py-3 border-b border-[#1f1f24] flex items-center justify-between">
+      <div class="text-xs uppercase tracking-wider text-slate-500">Live Traffic</div>
+      <button id="clearFeed" class="text-xs text-slate-500 hover:text-slate-200">clear</button>
+    </div>
+    <div id="trafficFeed" class="overflow-y-auto scroll mono text-xs flex-1"></div>
+  </section>
+
+  <section class="col-span-4 panel flex flex-col min-h-0">
+    <div class="px-4 py-3 border-b border-[#1f1f24] flex items-center justify-between">
+      <div class="text-xs uppercase tracking-wider text-slate-500">Alerts</div>
+      <button id="clearAlerts" class="text-xs text-slate-500 hover:text-slate-200">clear all</button>
+    </div>
+    <div id="confirmList" class="p-3 space-y-2 border-b border-[#1f1f24] hidden"></div>
+    <div id="alertsList" class="overflow-y-auto scroll p-3 space-y-2 flex-1"></div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

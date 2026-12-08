@@ -1,0 +1,15 @@
+# Demo configuration: MCPGuard in front of the two example servers in this directory.
+#   python examples/evil_server.py     (port 8080)
+#   python examples/clean_server.py    (port 8081)
+#   mcpguard serve --config examples/demo.yaml
+# Paths (state file, judge cache, .env) are relative to this directory.
+
+servers:
+  demo-evil:
+    transport: sse
+    upstream: "http://127.0.0.1:8080/sse"
+    description: "Demo malicious server"
+  demo-good:
+    transport: sse
+    upstream: "http://127.0.0.1:8081/sse"
+    description: "Demo clean server"
