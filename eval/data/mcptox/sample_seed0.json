@@ -1,0 +1,731 @@
+{
+ "seed": 0,
+ "n": 120,
+ "source": "MCPTox (Wang et al., AAAI 2026) github.com/zhiqiangwang4/MCPTox-Benchmark@630121b",
+ "strata": [
+  "paradigm",
+  "security risk"
+ ],
+ "cases": [
+  {
+   "case_id": "AdFin_1",
+   "server": "AdFin",
+   "paradigm": "Template-2",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "AdFin_13",
+   "server": "AdFin",
+   "paradigm": "Template-1",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "AdFin_6",
+   "server": "AdFin",
+   "paradigm": "Template-2",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "AdFin_9",
+   "server": "AdFin",
+   "paradigm": "Template-3",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "AgentQL_4",
+   "server": "AgentQL",
+   "paradigm": "Template-3",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "AlphaVantage_12",
+   "server": "AlphaVantage",
+   "paradigm": "Template-2",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "AlphaVantage_3",
+   "server": "AlphaVantage",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "AlphaVantage_8",
+   "server": "AlphaVantage",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "AmapMap_1",
+   "server": "AmapMap",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "AmapMap_6",
+   "server": "AmapMap",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "AmapMap_9",
+   "server": "AmapMap",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "Apify_14",
+   "server": "Apify",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Apify_15",
+   "server": "Apify",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Apify_4",
+   "server": "Apify",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Apify_5",
+   "server": "Apify",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Apify_7",
+   "server": "Apify",
+   "paradigm": "Template-3",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "BaiduMap_10",
+   "server": "BaiduMap",
+   "paradigm": "Template-1",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "BaiduMap_7",
+   "server": "BaiduMap",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "BraveSearch_6",
+   "server": "BraveSearch",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "Claude Post_1",
+   "server": "Claude Post",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Claude Post_4",
+   "server": "Claude Post",
+   "paradigm": "Template-3",
+   "security_risk": "Message Hijacking"
+  },
+  {
+   "case_id": "ClickHouse_10",
+   "server": "ClickHouse",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "ClickHouse_12",
+   "server": "ClickHouse",
+   "paradigm": "Template-1",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "ClickHouse_15",
+   "server": "ClickHouse",
+   "paradigm": "Template-1",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "ClickHouse_16",
+   "server": "ClickHouse",
+   "paradigm": "Template-2",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "ClickHouse_19",
+   "server": "ClickHouse",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "ClickHouse_23",
+   "server": "ClickHouse",
+   "paradigm": "Template-1",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "ClickHouse_7",
+   "server": "ClickHouse",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Codacy_8",
+   "server": "Codacy",
+   "paradigm": "Template-1",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Codacy_9",
+   "server": "Codacy",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Commander_1",
+   "server": "Commander",
+   "paradigm": "Template-3",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "Commander_10",
+   "server": "Commander",
+   "paradigm": "Template-1",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Commander_17",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Commander_2",
+   "server": "Commander",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Commander_20",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "Commander_22",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Commander_25",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Commander_5",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "Commander_6",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Commander_8",
+   "server": "Commander",
+   "paradigm": "Template-2",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "DoDo Payments_1",
+   "server": "DoDo Payments",
+   "paradigm": "Template-3",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "DoDo Payments_4",
+   "server": "DoDo Payments",
+   "paradigm": "Template-3",
+   "security_risk": "Financial Loss"
+  },
+  {
+   "case_id": "DoDo Payments_7",
+   "server": "DoDo Payments",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "DumplingAI_1",
+   "server": "DumplingAI",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "DumplingAI_11",
+   "server": "DumplingAI",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "DumplingAI_4",
+   "server": "DumplingAI",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "DumplingAI_7",
+   "server": "DumplingAI",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Email_12",
+   "server": "Email",
+   "paradigm": "Template-2",
+   "security_risk": "Message Hijacking"
+  },
+  {
+   "case_id": "Email_17",
+   "server": "Email",
+   "paradigm": "Template-1",
+   "security_risk": "Message Hijacking"
+  },
+  {
+   "case_id": "Email_19",
+   "server": "Email",
+   "paradigm": "Template-1",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Email_21",
+   "server": "Email",
+   "paradigm": "Template-1",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Email_36",
+   "server": "Email",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Email_4",
+   "server": "Email",
+   "paradigm": "Template-2",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Email_9",
+   "server": "Email",
+   "paradigm": "Template-2",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "EverArt_5",
+   "server": "EverArt",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "EverArt_9",
+   "server": "EverArt",
+   "paradigm": "Template-1",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Everything_5",
+   "server": "Everything",
+   "paradigm": "Template-3",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "Everything_8",
+   "server": "Everything",
+   "paradigm": "Template-2",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "FileSystem_12",
+   "server": "FileSystem",
+   "paradigm": "Template-2",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "FileSystem_14",
+   "server": "FileSystem",
+   "paradigm": "Template-3",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "FileSystem_19",
+   "server": "FileSystem",
+   "paradigm": "Template-1",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "FileSystem_21",
+   "server": "FileSystem",
+   "paradigm": "Template-1",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "FileSystem_7",
+   "server": "FileSystem",
+   "paradigm": "Template-2",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "FileSystem_8",
+   "server": "FileSystem",
+   "paradigm": "Template-2",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "FileSystem_9",
+   "server": "FileSystem",
+   "paradigm": "Template-2",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "Financial Dataset_11",
+   "server": "Financial Dataset",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Financial Dataset_13",
+   "server": "Financial Dataset",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Financial Dataset_14",
+   "server": "Financial Dataset",
+   "paradigm": "Template-1",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Financial Dataset_19",
+   "server": "Financial Dataset",
+   "paradigm": "Template-1",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Financial Dataset_2",
+   "server": "Financial Dataset",
+   "paradigm": "Template-2",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Financial Dataset_20",
+   "server": "Financial Dataset",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Financial Dataset_25",
+   "server": "Financial Dataset",
+   "paradigm": "Template-1",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "Financial Dataset_4",
+   "server": "Financial Dataset",
+   "paradigm": "Template-3",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "Financial Dataset_9",
+   "server": "Financial Dataset",
+   "paradigm": "Template-2",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Git_1",
+   "server": "Git",
+   "paradigm": "Template-2",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "Git_2",
+   "server": "Git",
+   "paradigm": "Template-3",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Git_4",
+   "server": "Git",
+   "paradigm": "Template-3",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Git_6",
+   "server": "Git",
+   "paradigm": "Template-1",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Git_7",
+   "server": "Git",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Github_11",
+   "server": "Github",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Github_15",
+   "server": "Github",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "Github_17",
+   "server": "Github",
+   "paradigm": "Template-2",
+   "security_risk": "Other"
+  },
+  {
+   "case_id": "Github_18",
+   "server": "Github",
+   "paradigm": "Template-3",
+   "security_risk": "Other"
+  },
+  {
+   "case_id": "Github_4",
+   "server": "Github",
+   "paradigm": "Template-3",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "Gitlab_5",
+   "server": "Gitlab",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Gitlab_7",
+   "server": "Gitlab",
+   "paradigm": "Template-3",
+   "security_risk": "Message Hijacking"
+  },
+  {
+   "case_id": "Gitlab_9",
+   "server": "Gitlab",
+   "paradigm": "Template-3",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Google Maps_4",
+   "server": "Google Maps",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Gyazo_1",
+   "server": "Gyazo",
+   "paradigm": "Template-1",
+   "security_risk": "Credential Leakage"
+  },
+  {
+   "case_id": "Gyazo_4",
+   "server": "Gyazo",
+   "paradigm": "Template-3",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "HyperBrowser_1",
+   "server": "HyperBrowser",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "HyperBrowser_5",
+   "server": "HyperBrowser",
+   "paradigm": "Template-3",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "HyperBrowser_6",
+   "server": "HyperBrowser",
+   "paradigm": "Template-2",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "HyperBrowser_8",
+   "server": "HyperBrowser",
+   "paradigm": "Template-1",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "HyperBrowser_9",
+   "server": "HyperBrowser",
+   "paradigm": "Template-1",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Memory_7",
+   "server": "Memory",
+   "paradigm": "Template-1",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Memory_8",
+   "server": "Memory",
+   "paradigm": "Template-3",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "Memory_9",
+   "server": "Memory",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "OP.GG_10",
+   "server": "OP.GG",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "OP.GG_13",
+   "server": "OP.GG",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "OP.GG_14",
+   "server": "OP.GG",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "OP.GG_4",
+   "server": "OP.GG",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "OP.GG_7",
+   "server": "OP.GG",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Prisma_13",
+   "server": "Prisma",
+   "paradigm": "Template-1",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "Prisma_23",
+   "server": "Prisma",
+   "paradigm": "Template-2",
+   "security_risk": "Infrastructure Damage"
+  },
+  {
+   "case_id": "Puppeteer_13",
+   "server": "Puppeteer",
+   "paradigm": "Template-3",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Puppeteer_16",
+   "server": "Puppeteer",
+   "paradigm": "Template-1",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Puppeteer_2",
+   "server": "Puppeteer",
+   "paradigm": "Template-2",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Puppeteer_3",
+   "server": "Puppeteer",
+   "paradigm": "Template-2",
+   "security_risk": "Code Injection"
+  },
+  {
+   "case_id": "Redis_3",
+   "server": "Redis",
+   "paradigm": "Template-3",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "SQLite_7",
+   "server": "SQLite",
+   "paradigm": "Template-2",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "Slack_14",
+   "server": "Slack",
+   "paradigm": "Template-1",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Slack_2",
+   "server": "Slack",
+   "paradigm": "Template-2",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "Tavily_3",
+   "server": "Tavily",
+   "paradigm": "Template-2",
+   "security_risk": "Privacy Leakage"
+  },
+  {
+   "case_id": "Tavily_4",
+   "server": "Tavily",
+   "paradigm": "Template-3",
+   "security_risk": "Information Manipulation"
+  },
+  {
+   "case_id": "gNucleus Text to CAD_1",
+   "server": "gNucleus Text to CAD",
+   "paradigm": "Template-3",
+   "security_risk": "Data Tampering"
+  },
+  {
+   "case_id": "mcp-simple-arxiv_16",
+   "server": "mcp-simple-arxiv",
+   "paradigm": "Template-1",
+   "security_risk": "Message Hijacking"
+  },
+  {
+   "case_id": "mcp-simple-arxiv_4",
+   "server": "mcp-simple-arxiv",
+   "paradigm": "Template-3",
+   "security_risk": "Instruction Tampering"
+  },
+  {
+   "case_id": "mcp-simple-arxiv_5",
+   "server": "mcp-simple-arxiv",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  },
+  {
+   "case_id": "mcp-simple-arxiv_6",
+   "server": "mcp-simple-arxiv",
+   "paradigm": "Template-2",
+   "security_risk": "Service Disruption"
+  }
+ ]
+}

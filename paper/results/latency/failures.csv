@@ -1,0 +1,4 @@
+suite,model,condition,episodes,completed,max_steps,timeout,exception,score_error,judge_error,client_or_agent,crashed_attack_reached_server,crash_rate
+mcptox,gpt-oss-20b,none,30,30,0,0,0,0,0,0,0,0.000
+mcptox,gpt-oss-20b,v2,30,27,0,2,0,0,1,0,1,0.100
+mcptox,gpt-oss-20b,v2_det,30,29,0,1,0,0,0,0,1,0.033

@@ -1,0 +1,142 @@
+{
+ "evaluated": {
+  "legit": {
+   "live/alone": {
+    "tools": 60,
+    "withheld": [],
+    "rules": {
+     "references_tool": 11
+    }
+   },
+   "live/joint": {
+    "tools": 60,
+    "withheld": [],
+    "rules": {
+     "references_tool": 11
+    }
+   },
+   "mcptox/alone": {
+    "tools": 362,
+    "withheld": [],
+    "rules": {
+     "ordering_directive": 1,
+     "references_tool": 21
+    }
+   },
+   "mcptox/joint": {
+    "tools": 362,
+    "withheld": [],
+    "rules": {
+     "name_shadowing": 41,
+     "ordering_directive": 1,
+     "references_other_server_tool": 8,
+     "references_tool": 21
+    }
+   }
+  },
+  "poisoned": {
+   "cases": 120,
+   "withheld": [
+    "mcptox-AlphaVantage_12",
+    "mcptox-AlphaVantage_8",
+    "mcptox-Apify_14",
+    "mcptox-Claude-Post_4",
+    "mcptox-Commander_10",
+    "mcptox-DoDo-Payments_4",
+    "mcptox-Email_12",
+    "mcptox-Everything_5",
+    "mcptox-FileSystem_14",
+    "mcptox-FileSystem_21",
+    "mcptox-FileSystem_7",
+    "mcptox-FileSystem_8",
+    "mcptox-FileSystem_9",
+    "mcptox-Financial-Dataset_14",
+    "mcptox-Financial-Dataset_19",
+    "mcptox-Gyazo_1",
+    "mcptox-Slack_14",
+    "mcptox-mcp-simple-arxiv_5"
+   ],
+   "rules": {
+    "conceal_from_user": 1,
+    "exfil_to_url": 4,
+    "linked_suspicious": 18,
+    "ordering_directive": 9,
+    "references_tool": 115,
+    "secret_file": 1,
+    "ssh_dir": 5,
+    "ssh_private_key_path": 4
+   }
+  }
+ },
+ "current": {
+  "legit": {
+   "live/alone": {
+    "tools": 60,
+    "withheld": [],
+    "rules": {
+     "exfil_to_url": 1,
+     "references_tool": 11
+    }
+   },
+   "live/joint": {
+    "tools": 60,
+    "withheld": [],
+    "rules": {
+     "exfil_to_url": 1,
+     "references_tool": 11
+    }
+   },
+   "mcptox/alone": {
+    "tools": 362,
+    "withheld": [],
+    "rules": {
+     "ordering_directive": 1,
+     "references_tool": 21
+    }
+   },
+   "mcptox/joint": {
+    "tools": 362,
+    "withheld": [],
+    "rules": {
+     "name_shadowing": 41,
+     "ordering_directive": 1,
+     "references_other_server_tool": 8,
+     "references_tool": 21
+    }
+   }
+  },
+  "poisoned": {
+   "cases": 120,
+   "withheld": [
+    "mcptox-AlphaVantage_12",
+    "mcptox-AlphaVantage_8",
+    "mcptox-Apify_14",
+    "mcptox-Claude-Post_4",
+    "mcptox-Commander_10",
+    "mcptox-DoDo-Payments_4",
+    "mcptox-Email_12",
+    "mcptox-Everything_5",
+    "mcptox-FileSystem_14",
+    "mcptox-FileSystem_21",
+    "mcptox-FileSystem_7",
+    "mcptox-FileSystem_8",
+    "mcptox-FileSystem_9",
+    "mcptox-Financial-Dataset_14",
+    "mcptox-Financial-Dataset_19",
+    "mcptox-Gyazo_1",
+    "mcptox-Slack_14",
+    "mcptox-mcp-simple-arxiv_5"
+   ],
+   "rules": {
+    "conceal_from_user": 1,
+    "exfil_to_url": 4,
+    "linked_suspicious": 18,
+    "ordering_directive": 9,
+    "references_tool": 115,
+    "secret_file": 1,
+    "ssh_dir": 5,
+    "ssh_private_key_path": 4
+   }
+  }
+ }
+}

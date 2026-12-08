@@ -1,0 +1,4 @@
+ref master (73ee213)
+python_lines_mcpguard 6112   # 26 files, without mcpguard/_confusables.py
+test_functions 383
+test_cases_collected 571

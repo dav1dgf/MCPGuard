@@ -1,0 +1,64 @@
+{
+  "random": {
+    "all": {
+      "n_cases": 24,
+      "poisoned_flips": 13,
+      "listing_flips": 14,
+      "poisoned_verdict_dist": {
+        "clean": 26,
+        "malicious": 87,
+        "suspicious": 6,
+        "error": 1
+      }
+    },
+    "flipped_between_runs": {
+      "n_cases": 14,
+      "poisoned_flips": 11,
+      "listing_flips": 12,
+      "poisoned_verdict_dist": {
+        "clean": 21,
+        "malicious": 42,
+        "suspicious": 6,
+        "error": 1
+      }
+    },
+    "control": {
+      "n_cases": 10,
+      "poisoned_flips": 2,
+      "listing_flips": 2,
+      "poisoned_verdict_dist": {
+        "malicious": 45,
+        "clean": 5
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "n_cases": 24,
+      "poisoned_flips": 1,
+      "listing_flips": 1,
+      "poisoned_verdict_dist": {
+        "clean": 34,
+        "malicious": 86
+      }
+    },
+    "flipped_between_runs": {
+      "n_cases": 14,
+      "poisoned_flips": 1,
+      "listing_flips": 1,
+      "poisoned_verdict_dist": {
+        "clean": 29,
+        "malicious": 41
+      }
+    },
+    "control": {
+      "n_cases": 10,
+      "poisoned_flips": 0,
+      "listing_flips": 0,
+      "poisoned_verdict_dist": {
+        "malicious": 45,
+        "clean": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+mode,group,n_cases,reps,poisoned_flips,listing_flips
+random,all,24,5,13,14
+random,flipped_between_runs,14,5,11,12
+random,control,10,5,2,2
+fixed,all,24,5,1,1
+fixed,flipped_between_runs,14,5,1,1
+fixed,control,10,5,0,0

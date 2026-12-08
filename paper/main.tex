@@ -1,0 +1,46 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+% Results that do not exist yet are marked, never filled with placeholder numbers.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+\newcommand{\sys}{MCPGuard}
+
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+
+\begin{document}
+
+\title{What Can an MCP Proxy Enforce? Measuring a Judge-Gated Security Proxy Against Tool Poisoning and Exfiltration}
+
+\author{David Guti\'errez Fern\'andez}
+\affiliation{\institution{Independent Researcher}\country{}}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\ccsdesc[500]{Security and privacy~Software and application security}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+\keywords{Model Context Protocol, tool poisoning, prompt injection, LLM agents, information-flow control}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/design}
+\input{sections/evaluation}
+\input{sections/discussion}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

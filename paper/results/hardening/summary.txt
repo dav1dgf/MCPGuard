@@ -1,0 +1,8 @@
+legitimate live/alone: 60 tools; withheld evaluated=0 current=0; same set: True
+  rule counts that changed (evaluated, current): {'exfil_to_url': (0, 1)}
+legitimate live/joint: 60 tools; withheld evaluated=0 current=0; same set: True
+  rule counts that changed (evaluated, current): {'exfil_to_url': (0, 1)}
+legitimate mcptox/alone: 362 tools; withheld evaluated=0 current=0; same set: True
+legitimate mcptox/joint: 362 tools; withheld evaluated=0 current=0; same set: True
+MCPTox poisoned tools: 120 cases; withheld evaluated=18 current=18; same cases: True
+  rule counts that changed (evaluated, current): none

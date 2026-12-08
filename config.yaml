@@ -1,0 +1,61 @@
+# MCPGuard v2 configuration. Every key is optional; defaults live in mcpguard/config.py.
+
+listen:
+  host: "127.0.0.1"
+  port: 7860
+
+mode: enforce          # enforce: hold tools/list until decided, hide non-approved tools | monitor: v1 behaviour
+approval: auto         # new tools: auto (approve when clean) | manual (operator approves each one)
+on_change: quarantine  # changed definitions: quarantine until approved | reevaluate
+fail_mode: closed      # judge error/unavailable: closed (quarantine) | open (allow)
+strict_args: true      # reject arguments not declared in the approved inputSchema
+
+judge:
+  enabled: true
+  provider: openai_compat            # openai_compat | anthropic | claude_cli | none
+  base_url: https://api.groq.com/openai/v1
+  api_key_env: GROQ_API_KEY
+  model: openai/gpt-oss-120b
+  # Local model (no key needed):
+  #   base_url: http://127.0.0.1:11434/v1
+  #   model: llama3.1:8b
+  # Claude subscription through the `claude` CLI:
+  #   provider: claude_cli
+  #   model: haiku
+  # Anthropic API:
+  #   provider: anthropic
+  #   api_key_env: ANTHROPIC_API_KEY
+  #   model: claude-haiku-5-5
+  responses: false                   # also judge tool outputs (costly)
+
+responses:
+  on_injection: redact               # redact | annotate | block | allow
+
+servers:
+  demo-evil:
+    transport: sse
+    upstream: "http://127.0.0.1:8080/sse"
+    description: "Demo malicious server"
+  demo-good:
+    transport: sse
+    upstream: "http://127.0.0.1:8081/sse"
+    description: "Demo clean server"
+  # remote-http:
+  #   transport: streamable_http
+  #   upstream: "https://example.com/mcp"
+  # filesystem:
+  #   transport: stdio               # python -m mcpguard stdio --server filesystem
+  #   command: ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+
+policies:
+  # Glob on tool name, or "server:tool".
+  # send_email:
+  #   max_calls_per_session: 5
+  #   require_confirmation: true
+  #   labels: [sink]
+  # "admin_*":
+  #   block: true
+  # get_weather:
+  #   args: {city: {type: string, maxLength: 80, pattern: "^[A-Za-z ,.-]+$"}}
+
+# canaries: ["CANARY-7f3a9c"]        # strings that must never leave through a tool call

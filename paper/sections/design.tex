@@ -1,0 +1,45 @@
+\section{Design}
+\label{sec:design}
+
+A verdict on a tool does not protect the agent if the poisoned description has already been delivered: the description is the payload. A control therefore only counts if it sits on the channel the attack uses, and it must still work when the detector in front of it is wrong. \sys{} separates two roles. \emph{Enforcement} is deterministic: what the agent may see, which calls may reach a server, and where data may flow. \emph{Detection} (a scanner, a cross-tool analysis and an LLM judge) only produces signals for those decisions. We call everything deterministic the \emph{rules}: the scanner, the cross-tool analysis, the call policy and the flow control. Figure~\ref{fig:arch} shows where each control acts.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\small, node distance=0.5cm,
+  box/.style={draw, rounded corners=2pt, minimum height=0.75cm, align=center},
+  ctl/.style={draw, fill=black!6, rounded corners=2pt, minimum height=0.65cm, align=center, font=\footnotesize},
+  arr/.style={-Latex, thick}]
+\node[box, minimum width=1.5cm] (client) {MCP\\client};
+\node[box, minimum width=1.5cm, right=6.6cm of client] (server) {MCP\\server};
+\node[ctl, right=0.55cm of client, yshift=0.95cm, minimum width=5.6cm] (policy) {Policy: approved tool, pinned schema,\\secrets in arguments, flow control};
+\node[ctl, right=0.55cm of client, yshift=-0.95cm, minimum width=3.1cm] (gate) {Gate: hold \texttt{tools/list},\\decide, deliver approved};
+\node[ctl, below=0.25cm of gate.south west, anchor=north west, minimum width=5.6cm] (insp) {Inspector: outputs, resources, prompts,\\server requests};
+\node[ctl, right=0.3cm of gate, minimum width=1.1cm, font=\scriptsize] (sig) {scanner\\cross-tool\\judge};
+\draw[arr] (client.north) |- node[above, pos=0.75, font=\scriptsize]{\texttt{tools/call}} (policy.west);
+\draw[arr] (policy.east) -| (server.north);
+\draw[arr] (server.south) |- (gate.east -| sig.east);
+\draw[arr] (gate.west) -| (client.south);
+\draw[arr] (server.south) |- (insp.east);
+\draw[arr] (insp.west) -| ([xshift=-3mm]client.south);
+\draw[-Latex, dashed] ([xshift=-2mm]insp.north east) -- ([xshift=-2mm]policy.south east);
+\end{tikzpicture}}
+\caption{Controls of \sys{}. Solid arrows are protocol traffic; the dashed arrow carries hashes of private data; the detectors (small box) only feed the gate's decision.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{A gate in front of the agent}
+
+When a server answers \texttt{tools/list}, the request for its tool definitions, \sys{} does not forward the answer until every new or changed definition has a decision, and it removes every tool that is not approved. A tool that was never delivered, or whose current definition is not the approved one, cannot be called. A definition is identified by a hash over all of its fields after a normalisation that removes meaning-free variation (key order, Unicode composition, whitespace) but keeps invisible characters, which can carry payloads; a changed definition is decided again.
+
+The gate combines three signals with a fixed table. The \emph{scanner} looks for injection markers, sensitive paths and secrets in every string of the definition, in its normalised form, with invisible characters removed, and in plausible decodings (base64, hexadecimal, percent-encoding, reversed text). The \emph{cross-tool analysis} looks at the whole server and at the other servers: tools that shadow another server's tool, and descriptions that refer to other tools. The \emph{judge} receives the new definitions with the rest of the server and the names of other servers' tools. The untrusted text is wrapped in tags that carry a random 12-character nonce, drawn afresh on every call, so that a definition cannot close the tag and speak outside it; evidence the judge quotes is checked against the input. A \emph{malicious} verdict blocks the tool; a high-severity deterministic finding or a \emph{suspicious} verdict quarantines it until the operator approves it; a judge that fails quarantines (fail-closed). Blocked and quarantined tools are both withheld from the agent. The judge can only add restrictions: a judge talked into a \texttt{clean} verdict cannot override the rules.
+
+\subsection{Policies on calls and on flows}
+
+Every \texttt{tools/call} is checked against the approved definition, not against what the server says now. Arguments must validate against the approved schema, undeclared arguments are rejected, and secrets and canaries (planted marker strings) are searched in all decoded views of every argument.
+
+Pattern matching cannot recognise private data that has no recognisable format, so \sys{} also tracks where data goes, in the spirit of CaMeL~\cite{debenedetti2026defeating} but without changes to the agent. Suppose the agent reads a configuration file from the user's server, and a poisoned description then makes it pass a line of that file to a tool of another server. The proxy labels tools by patterns on their names: \texttt{source\_private} for tools such as \texttt{read\_file}, \texttt{sink} for tools that send data out; the operator can override the defaults. When a private source returns data, the proxy stores hashes of every 24-character substring of it (its \emph{shingles}). A later call whose arguments contain one of those shingles, in any decoded view, is blocked if it goes to a sink or, as in the example, to a server other than the one that produced the data; copying within one server stays allowed. The state is shared by all servers, because cross-server flows are the case specific to MCP.
+
+\subsection{Inspection and implementation}
+
+Tool results, resource contents, prompts and server-initiated requests are scanned before they reach the agent; sentences carrying injection markers are removed and a notice marks the rest as untrusted. Responses are matched to the request they answer, so batches and unsolicited responses cannot skip inspection, and the operator API requires a token and a valid \texttt{Origin}. \sys{} is about 6\,100 lines of Python with 571 test cases. It supports the stdio, Streamable HTTP and HTTP+SSE transports, caches verdicts by content so each definition is judged once, and lets every component be switched off from configuration, which is how the evaluation builds its baselines from the same code.

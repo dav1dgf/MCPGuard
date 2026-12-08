@@ -1,0 +1,184 @@
+% MCPGuard paper bibliography. Verified 2026-11-30; sources and open points in
+% refs_verification.md. Every field was read from a fetched page (arXiv, Crossref,
+% publisher or venue page, OpenReview, official blog or specification).
+
+% ---------------------------------------------------------------- attacks / threat
+@inproceedings{greshake2023not,
+  author        = {Kai Greshake and Sahar Abdelnabi and Shailesh Mishra and Christoph Endres and Thorsten Holz and Mario Fritz},
+  title         = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
+  booktitle     = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security},
+  series        = {AISec '23},
+  pages         = {79--90},
+  year          = {2023},
+  publisher     = {ACM},
+  address       = {Copenhagen, Denmark},
+  doi           = {10.1145/3605764.3623985}
+}
+
+@misc{beurerkellner2025mcp,
+  author       = {Luca Beurer-Kellner and Marc Fischer},
+  title        = {{MCP} Security Notification: Tool Poisoning Attacks},
+  howpublished = {Invariant Labs blog},
+  year         = {2025},
+  month        = apr,
+  url          = {https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks},
+  lastaccessed = {November 30, 2026}
+}
+
+@inproceedings{wang2026mcptox,
+  author        = {Zhiqiang Wang and Yichao Gao and Yanting Wang and Suyuan Liu and Haifeng Sun and Haoran Cheng and Guanquan Shi and Haohua Du and Xiangyang Li},
+  title         = {{MCPTox}: A Benchmark for Tool Poisoning on Real-World {MCP} Servers},
+  booktitle     = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume        = {40},
+  pages         = {35811--35819},
+  year          = {2026},
+  publisher     = {AAAI Press},
+  doi           = {10.1609/aaai.v40i42.40895}
+}
+
+@inproceedings{shaikh2026mcp,
+  author        = {Farooq Shaikh and Biagio Montaruli},
+  title         = {{MCP} Tool Poisoning in Agentic {AI} Frameworks: A Cross-Framework Measurement Study},
+  booktitle     = {Proceedings of the 19th ACM Workshop on Artificial Intelligence and Security},
+  series        = {AISec '26},
+  pages         = {281--292},
+  year          = {2026},
+  publisher     = {ACM},
+  address       = {The Hague, Netherlands},
+  doi           = {10.1145/3847352.3848107}
+}
+
+@misc{liu2026sharelock,
+  author        = {Liwei Liu and Tianzhu Han and Zijian Liu and Zishu Dong and Na Ruan},
+  title         = {{ShareLock}: A Stealthy Multi-Tool Threshold Poisoning Attack Against {MCP}},
+  year          = {2026},
+  eprint        = {2606.27027},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@inproceedings{nasr2026attacker,
+  author        = {Milad Nasr and Nicholas Carlini and Chawin Sitawarin and Sander V. Schulhoff and Jamie Hayes and Michael Ilie and Juliette Pluto and Shuang Song and Harsh Chaudhari and Ilia Shumailov and Abhradeep Guha Thakurta and Kai Yuanqing Xiao and Andreas Terzis and Florian Tram{\`e}r},
+  title         = {The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against {LLM} Jailbreaks and Prompt Injections},
+  booktitle     = {35th USENIX Security Symposium (USENIX Security 26)},
+  pages         = {1467--1486},
+  year          = {2026},
+  publisher     = {USENIX Association},
+  address       = {Baltimore, MD},
+  isbn          = {978-1-939133-58-8},
+  url           = {https://www.usenix.org/conference/usenixsecurity26/presentation/nasr}
+}
+
+@misc{kurakin2026scaling,
+  author        = {Alexey Kurakin and Vishal Karande and Alex Bie and Chongyang Shi and Shuang Song and Saeed Mahloujifar and Abdullatif K{\"o}ksal and Jamie Hayes and Juliette Pluto and Yinghao Sun and Kamalika Chaudhuri},
+  title         = {Scaling Adaptive Prompt Injection Attacks with Agent Swarms},
+  year          = {2026},
+  eprint        = {2611.11861},
+  archivePrefix = {arXiv}
+}
+
+% ---------------------------------------------------------------- benchmarks / defences
+@inproceedings{debenedetti2024agentdojo,
+  author        = {Edoardo Debenedetti and Jie Zhang and Mislav Balunovi{\'c} and Luca Beurer-Kellner and Marc Fischer and Florian Tram{\`e}r},
+  title         = {{AgentDojo}: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
+  booktitle     = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},
+  pages         = {82895--82920},
+  year          = {2024},
+  publisher     = {Curran Associates, Inc.},
+  doi           = {10.52202/079017-2636}
+}
+
+@inproceedings{debenedetti2026defeating,
+  author        = {Edoardo Debenedetti and Ilia Shumailov and Tianqi Fan and Jamie Hayes and Nicholas Carlini and Daniel Fabian and Christoph Kern and Chongyang Shi and Andreas Terzis and Florian Tram{\`e}r},
+  title         = {Defeating Prompt Injections by Design},
+  booktitle     = {2026 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)},
+  pages         = {587--618},
+  year          = {2026},
+  publisher     = {IEEE},
+  address       = {Munich, Germany},
+  doi           = {10.1109/SaTML68715.2026.00040}
+}
+
+@misc{beurerkellner2025design,
+  author        = {Luca Beurer-Kellner and Beat Buesser and Ana-Maria Cre{\c{t}}u and Edoardo Debenedetti and Daniel Dobos and Daniel Fabian and Marc Fischer and David Froelicher and Kathrin Grosse and Daniel Naeff and Ezinwanne Ozoani and Andrew Paverd and Florian Tram{\`e}r and V{\'a}clav Volhejn},
+  title         = {Design Patterns for Securing {LLM} Agents against Prompt Injections},
+  year          = {2025},
+  eprint        = {2506.08837},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@misc{xiang2026architecting,
+  author        = {Chong Xiang and Drew Zagieboylo and Shaona Ghosh and Sanjay Kariyappa and Kai Greshake and Hanshen Xiao and Chaowei Xiao and G. Edward Suh},
+  title         = {Architecting Secure {AI} Agents: Perspectives on System-Level Defenses Against Indirect Prompt Injection Attacks},
+  year          = {2026},
+  eprint        = {2603.30016},
+  archivePrefix = {arXiv}
+}
+
+@misc{shi2025progent,
+  author        = {Tianneng Shi and Jingxuan He and Zhun Wang and Hongwei Li and Linyu Wu and Wenbo Guo and Dawn Song},
+  title         = {{Progent}: Securing {AI} Agents with Privilege Control},
+  year          = {2025},
+  eprint        = {2504.11703},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@inproceedings{costa2026securing,
+  author        = {Manuel Costa and Boris K{\"o}pf and Aashish Kolluri and Andrew Paverd and Mark Russinovich and Ahmed Salem and Shruti Tople and Lukas Wutschitz and Santiago Zanella-B{\'e}guelin},
+  title         = {Securing {AI} Agents with Information-Flow Control},
+  booktitle     = {The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS 2026)},
+  year          = {2026},
+  url           = {https://openreview.net/forum?id=R5k46rM7mR}
+}
+
+@inproceedings{hines2024defending,
+  author        = {Keegan Hines and Gary Lopez and Matthew Hall and Federico Zarfati and Yonatan Zunger and Emre K{\i}c{\i}man},
+  title         = {Defending Against Indirect Prompt Injection Attacks With Spotlighting},
+  booktitle     = {Proceedings of the Conference on Applied Machine Learning in Information Security (CAMLIS 2024)},
+  series        = {CEUR Workshop Proceedings},
+  volume        = {3920},
+  pages         = {48--62},
+  year          = {2024},
+  address       = {Arlington, VA, USA},
+  url           = {https://ceur-ws.org/Vol-3920/paper03.pdf}
+}
+
+@misc{bellibatlu2026judgesense,
+  author        = {Rohith Reddy Bellibatlu and Edward Raff and Wenbin Zhang},
+  title         = {{JudgeSense}: A Benchmark for Prompt Sensitivity in {LLM}-as-a-Judge Systems},
+  year          = {2026},
+  eprint        = {2604.23478},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+% ---------------------------------------------------------------- specification / tools
+@misc{mcp2026specification,
+  author       = {{Model Context Protocol}},
+  title        = {Model Context Protocol Specification, Revision 2026-07-28},
+  year         = {2026},
+  url          = {https://modelcontextprotocol.io/specification/2026-07-28},
+  lastaccessed = {November 30, 2026}
+}
+
+@misc{beurerkellner2025introducing,
+  author       = {Luca Beurer-Kellner and Marc Fischer},
+  title        = {Introducing {MCP-Scan}: Protecting {MCP} with {Invariant}},
+  howpublished = {Invariant Labs blog},
+  year         = {2025},
+  month        = apr,
+  url          = {https://invariantlabs.ai/blog/introducing-mcp-scan},
+  lastaccessed = {November 30, 2026}
+}
+
+@misc{nigam2026did,
+  author       = {Ritika Nigam and Deepti Sehrawat and Pranav Bhagwat},
+  title        = {Did the user ask for this? {S}ecuring {AI} agents against intent hijacking with {S}emantic governance policies},
+  howpublished = {Google for Developers Blog},
+  year         = {2026},
+  month        = nov,
+  url          = {https://developers.googleblog.com/en/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/},
+  lastaccessed = {November 30, 2026}
+}

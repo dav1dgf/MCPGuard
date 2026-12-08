@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+pytest-asyncio>=0.23
+mcp>=2.3
+groq>=0.11   # only to run the v1 baseline (tag v1.0) in audit/eval

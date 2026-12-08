@@ -1,0 +1,4 @@
+model,condition,episodes,judge_accounted_episodes,episodes_with_judge_calls,judge_calls,judge_prompt_tokens,judge_completion_tokens,judge_tokens_per_episode,agent_prompt_tokens,agent_completion_tokens,agent_tokens_per_episode
+gpt-oss-20b,none,30,30,0,0,0,0,0.000,98129,22530,4021.967
+gpt-oss-20b,v2,30,30,29,29,62383,52476,3828.633,69915,16776,2889.700
+gpt-oss-20b,v2_det,30,30,0,0,0,0,0.000,93091,21317,3813.600

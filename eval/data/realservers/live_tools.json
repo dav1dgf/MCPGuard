@@ -1,0 +1,3263 @@
+{
+ "fetched_at": "2026-11-23T11:40:45+00:00",
+ "client": "mcp python SDK 2.3.0",
+ "node": "v26.0.0",
+ "uv": "uvx 0.11.16 (Homebrew 2026-05-21 aarch64-apple-darwin)",
+ "servers": [
+  {
+   "name": "filesystem",
+   "runner": "npx",
+   "package": "@modelcontextprotocol/server-filesystem",
+   "version": "2.4.0",
+   "command": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-filesystem@2.4.0",
+    "<tmp>/files"
+   ],
+   "server_info": {
+    "name": "secure-filesystem-server",
+    "version": "2.4.0"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "read_file",
+     "title": "Read File (Deprecated)",
+     "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "tail": {
+        "description": "If provided, returns only the last N lines of the file",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "head": {
+        "description": "If provided, returns only the first N lines of the file",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "read_text_file",
+     "title": "Read Text File",
+     "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "tail": {
+        "description": "If provided, returns only the last N lines of the file",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "head": {
+        "description": "If provided, returns only the first N lines of the file",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "read_media_file",
+     "title": "Read Media File",
+     "description": "Read a file and return it as a base64-encoded content block with its MIME type. Image and audio files are returned as image/audio content; any other file type is returned as an embedded resource. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The image, audio or other file to read as base64. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "type": {
+             "type": "string",
+             "enum": [
+              "image",
+              "audio"
+             ]
+            },
+            "data": {
+             "type": "string"
+            },
+            "mimeType": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "type",
+            "data",
+            "mimeType"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "type": {
+             "type": "string",
+             "const": "resource"
+            },
+            "resource": {
+             "type": "object",
+             "properties": {
+              "uri": {
+               "type": "string"
+              },
+              "mimeType": {
+               "type": "string"
+              },
+              "blob": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "uri",
+              "blob"
+             ],
+             "additionalProperties": false
+            }
+           },
+           "required": [
+            "type",
+            "resource"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        }
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "read_multiple_files",
+     "title": "Read Multiple Files",
+     "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "paths": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+       }
+      },
+      "required": [
+       "paths"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "write_file",
+     "title": "Write File",
+     "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The file to create, or to overwrite if it exists; its parent directory must exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "content": {
+        "type": "string",
+        "description": "The complete text the file will contain, replacing any it had"
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "append_file",
+     "title": "Append File",
+     "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The file to append to; it is created if it does not exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "content": {
+        "type": "string",
+        "description": "Text to append, exactly as given. No newline is added: end it with \\n if the next append should start on a new line."
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "edit_file",
+     "title": "Edit File",
+     "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "edits": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "oldText": {
+           "type": "string",
+           "description": "Text to search for - must match exactly"
+          },
+          "newText": {
+           "type": "string",
+           "description": "Text to replace with"
+          }
+         },
+         "required": [
+          "oldText",
+          "newText"
+         ]
+        },
+        "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+       },
+       "dryRun": {
+        "default": false,
+        "description": "Preview changes using git-style diff format",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "path",
+       "edits"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "create_directory",
+     "title": "Create Directory",
+     "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "list_directory",
+     "title": "List Directory",
+     "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "list_directory_with_sizes",
+     "title": "List Directory with Sizes",
+     "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "sortBy": {
+        "default": "name",
+        "description": "Sort entries by name or size",
+        "type": "string",
+        "enum": [
+         "name",
+         "size"
+        ]
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "directory_tree",
+     "title": "Directory Tree",
+     "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "excludePatterns": {
+        "default": [],
+        "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "depth": {
+        "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "move_file",
+     "title": "Move File",
+     "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "source": {
+        "type": "string",
+        "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "destination": {
+        "type": "string",
+        "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       }
+      },
+      "required": [
+       "source",
+       "destination"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "copy_file",
+     "title": "Copy File",
+     "description": "Copy a file to a new location, without reading its content into the conversation. Copies one regular file, keeping its permissions and modification time; directories are not copied. If the destination exists, the operation will fail: it never overwrites. Both source and destination must be within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "source": {
+        "type": "string",
+        "description": "The file to copy"
+       },
+       "destination": {
+        "type": "string",
+        "description": "Where to create the copy; nothing may exist there yet"
+       }
+      },
+      "required": [
+       "source",
+       "destination"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "search_files",
+     "title": "Search Files",
+     "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       },
+       "pattern": {
+        "type": "string",
+        "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+       },
+       "excludePatterns": {
+        "default": [],
+        "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names.",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "path",
+       "pattern"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get_file_info",
+     "title": "Get File Info",
+     "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "list_allowed_directories",
+     "title": "List Allowed Directories",
+     "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "content": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "content"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "memory",
+   "runner": "npx",
+   "package": "@modelcontextprotocol/server-memory",
+   "version": "2.2.1",
+   "command": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-memory@2.2.1"
+   ],
+   "server_info": {
+    "name": "memory-server",
+    "version": "2.2.1"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "create_entities",
+     "title": "Create Entities",
+     "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "entities": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "description": "The name of the entity"
+          },
+          "entityType": {
+           "type": "string",
+           "description": "The type of the entity"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents associated with the entity"
+          }
+         },
+         "required": [
+          "name",
+          "entityType",
+          "observations"
+         ]
+        },
+        "description": "The entities to create, each with a name unique in the graph"
+       }
+      },
+      "required": [
+       "entities"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "entities": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "description": "The name of the entity"
+          },
+          "entityType": {
+           "type": "string",
+           "description": "The type of the entity"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents associated with the entity"
+          }
+         },
+         "required": [
+          "name",
+          "entityType",
+          "observations"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "skipped": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "entities"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "create_relations",
+     "title": "Create Relations",
+     "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ]
+        },
+        "description": "The relations to create. Both ends must name existing entities; a relation already in the graph is not added again"
+       }
+      },
+      "required": [
+       "relations"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "relations"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "add_observations",
+     "title": "Add Observations",
+     "description": "Add new observations to existing entities in the knowledge graph",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "observations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "entityName": {
+           "type": "string",
+           "description": "The name of the entity to add the observations to"
+          },
+          "contents": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents to add"
+          }
+         },
+         "required": [
+          "entityName",
+          "contents"
+         ]
+        },
+        "description": "The observations to add, grouped by entity. Each entity must already exist; an observation it already has is not added again"
+       }
+      },
+      "required": [
+       "observations"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "results": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "entityName": {
+           "type": "string"
+          },
+          "addedObservations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "entityName",
+          "addedObservations"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "results"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "delete_entities",
+     "title": "Delete Entities",
+     "description": "Delete whole entities from the knowledge graph, together with every relation that points to or from them and all their observations. Use it only to remove an entity entirely; to remove a link between two entities and keep both, use delete_relations, and to remove facts from an entity, use delete_observations. Cannot be undone.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "entityNames": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "An array of entity names to delete"
+       }
+      },
+      "required": [
+       "entityNames"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "success",
+       "message"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "delete_observations",
+     "title": "Delete Observations",
+     "description": "Delete specific observations from entities in the knowledge graph",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "deletions": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "entityName": {
+           "type": "string",
+           "description": "The name of the entity containing the observations"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observations to delete"
+          }
+         },
+         "required": [
+          "entityName",
+          "observations"
+         ]
+        },
+        "description": "The observations to delete, grouped by entity, each matched by its exact text"
+       }
+      },
+      "required": [
+       "deletions"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "success",
+       "message"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "delete_relations",
+     "title": "Delete Relations",
+     "description": "Delete specific relations (from, to, relationType) from the knowledge graph and keep the entities they connect. Each relation must match an existing one exactly on all three fields; if unsure, call open_nodes (or search_nodes) first to read the stored relationType. Use it to remove a link between two entities; to remove an entity itself, use delete_entities. Cannot be undone.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ]
+        },
+        "description": "An array of relations to delete"
+       }
+      },
+      "required": [
+       "relations"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "success",
+       "message"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "read_graph",
+     "title": "Read Graph",
+     "description": "Read the entire knowledge graph: every entity with its observations, and every relation. The result grows with the graph, so use this only when you need everything; prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "entityTypes": {
+        "description": "Return only entities whose entityType is one of these (exact match), and only the relations that touch one of them. Omit to return every entity.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "observationLimit": {
+        "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      }
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "entities": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "description": "The name of the entity"
+          },
+          "entityType": {
+           "type": "string",
+           "description": "The type of the entity"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents associated with the entity"
+          },
+          "observationCount": {
+           "description": "How many observations the entity holds in total; present only when observationLimit was given",
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "name",
+          "entityType",
+          "observations"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "entities",
+       "relations"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "search_nodes",
+     "title": "Search Nodes",
+     "description": "Search the knowledge graph for entities whose name, type or observations contain the query (case-insensitive). Use this when you have a keyword, a topic or part of a name but not the exact entity names. Prefer open_nodes when you already know the exact names, and use read_graph only when you need the whole graph. Returns the matching entities and every relation that touches one of them.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "query": {
+        "type": "string",
+        "maxLength": 2048,
+        "description": "The search query to match against entity names, types, and observation content"
+       },
+       "limit": {
+        "description": "Return at most this many matching entities (the first matches, in stored order), with the relations that touch them. Omit to return every match.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "observationLimit": {
+        "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "query"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "entities": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "description": "The name of the entity"
+          },
+          "entityType": {
+           "type": "string",
+           "description": "The type of the entity"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents associated with the entity"
+          },
+          "observationCount": {
+           "description": "How many observations the entity holds in total; present only when observationLimit was given",
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "name",
+          "entityType",
+          "observations"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "entities",
+       "relations"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "open_nodes",
+     "title": "Open Nodes",
+     "description": "Retrieve specific entities by their exact names, with every relation that touches one of them. Use this when you already know the names (from the conversation, or from an earlier search_nodes or read_graph result); it is the cheapest way to read entities you can name. Prefer search_nodes when you only have a keyword or part of a name. Names that do not exist are skipped.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "names": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "An array of entity names to retrieve"
+       },
+       "observationLimit": {
+        "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "names"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "entities": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "description": "The name of the entity"
+          },
+          "entityType": {
+           "type": "string",
+           "description": "The type of the entity"
+          },
+          "observations": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "An array of observation contents associated with the entity"
+          },
+          "observationCount": {
+           "description": "How many observations the entity holds in total; present only when observationLimit was given",
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "name",
+          "entityType",
+          "observations"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "relations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "The name of the entity where the relation starts"
+          },
+          "to": {
+           "type": "string",
+           "description": "The name of the entity where the relation ends"
+          },
+          "relationType": {
+           "type": "string",
+           "description": "The type of the relation"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "relationType"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "entities",
+       "relations"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "everything",
+   "runner": "npx",
+   "package": "@modelcontextprotocol/server-everything",
+   "version": "2.3.1",
+   "command": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-everything@2.3.1",
+    "stdio"
+   ],
+   "server_info": {
+    "name": "mcp-servers/everything",
+    "version": "2.3.1"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "echo",
+     "title": "Echo Tool",
+     "description": "Echoes back the input string",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "message": {
+        "type": "string",
+        "description": "Message to echo"
+       }
+      },
+      "required": [
+       "message"
+      ]
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-annotated-message",
+     "title": "Get Annotated Message Tool",
+     "description": "Demonstrates how annotations can be used to provide metadata about content.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "messageType": {
+        "type": "string",
+        "enum": [
+         "error",
+         "success",
+         "debug"
+        ],
+        "description": "Type of message to demonstrate different annotation patterns"
+       },
+       "includeImage": {
+        "default": false,
+        "description": "Whether to include an example image",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "messageType"
+      ]
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-env",
+     "title": "Print Environment Tool",
+     "description": "Returns all environment variables, helpful for debugging MCP server configuration. Values of credential-like names (a KEY, TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, AUTH or COOKIE name segment) are masked as \"<redacted>\" unless GET_ENV_INCLUDE_SECRETS is set to 1 or true in the server's environment.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-header-params",
+     "title": "Get Header Params Tool",
+     "description": "Returns its region argument and the Mcp-Param-Region HTTP header it arrived in. Demonstrates x-mcp-header (a 2026-07-28 Streamable HTTP client mirrors the argument into the header) and JSON Schema 2020-12 input and output schemas.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "region": {
+        "type": "string",
+        "description": "A region name, e.g. eu-west. Mirrored into the Mcp-Param-Region HTTP header.",
+        "x-mcp-header": "Region"
+       },
+       "repeat": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "default": 1,
+        "description": "How many times to repeat the region in the result (1-3)"
+       }
+      },
+      "required": [
+       "region"
+      ],
+      "additionalProperties": false
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "region": {
+        "type": "string"
+       },
+       "regionHeader": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The Mcp-Param-Region header the request carried, if any"
+       },
+       "repeated": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "region",
+       "regionHeader",
+       "repeated"
+      ],
+      "additionalProperties": false
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-resource-links",
+     "title": "Get Resource Links Tool",
+     "description": "Returns up to ten resource links that reference different types of resources",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "count": {
+        "default": 3,
+        "description": "Number of resource links to return (1-10)",
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10
+       }
+      }
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-resource-reference",
+     "title": "Get Resource Reference Tool",
+     "description": "Returns a resource reference that can be used by MCP clients",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "resourceType": {
+        "default": "Text",
+        "description": "Whether to reference a text resource or a blob resource",
+        "type": "string",
+        "enum": [
+         "Text",
+         "Blob"
+        ]
+       },
+       "resourceId": {
+        "default": 1,
+        "description": "ID of the text or blob resource to fetch, a positive integer",
+        "type": "number"
+       }
+      }
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-structured-content",
+     "title": "Get Structured Content Tool",
+     "description": "Returns structured content along with an output schema for client data validation",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "location": {
+        "type": "string",
+        "enum": [
+         "New York",
+         "Chicago",
+         "Los Angeles"
+        ],
+        "description": "Choose city"
+       }
+      },
+      "required": [
+       "location"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number",
+        "description": "Temperature in celsius"
+       },
+       "conditions": {
+        "type": "string",
+        "description": "Weather conditions description"
+       },
+       "humidity": {
+        "type": "number",
+        "description": "Humidity percentage"
+       }
+      },
+      "required": [
+       "temperature",
+       "conditions",
+       "humidity"
+      ],
+      "additionalProperties": false
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-sum",
+     "title": "Get Sum Tool",
+     "description": "Returns the sum of two numbers",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "a": {
+        "type": "number",
+        "description": "First number"
+       },
+       "b": {
+        "type": "number",
+        "description": "Second number"
+       }
+      },
+      "required": [
+       "a",
+       "b"
+      ]
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get-tiny-image",
+     "title": "Get Tiny Image Tool",
+     "description": "Returns a tiny MCP logo image.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "gzip-file-as-resource",
+     "title": "GZip File as Resource Tool",
+     "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource link, allowing it to be downloaded in a subsequent request: during the current session for a 2025-era client, or for ten minutes at a minted URI on protocol version 2026-07-28.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "name": {
+        "default": "README.md.gz",
+        "type": "string",
+        "maxLength": 255,
+        "description": "Name of the output file (at most 255 characters)"
+       },
+       "data": {
+        "default": "https://raw.githubusercontent.com/modelcontextprotocol/servers/refs/heads/main/README.md",
+        "type": "string",
+        "format": "uri",
+        "description": "URL or data URI of the file content to compress"
+       },
+       "outputType": {
+        "default": "resourceLink",
+        "description": "How the resulting gzipped file should be returned. 'resourceLink' returns a link to a resource that can be read later, 'resource' returns a full resource object.",
+        "type": "string",
+        "enum": [
+         "resourceLink",
+         "resource"
+        ]
+       }
+      }
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "trigger-list-changed",
+     "title": "Trigger List Changed Tool",
+     "description": "Sends a notifications/<list>/list_changed for the tool, prompt or resource list. On protocol version 2026-07-28 it is delivered on each subscriptions/listen stream that asked for that list; a 2025-era client receives it unsolicited.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "list": {
+        "type": "string",
+        "enum": [
+         "tools",
+         "prompts",
+         "resources"
+        ],
+        "description": "Which list to announce as changed"
+       }
+      },
+      "required": [
+       "list"
+      ]
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "trigger-log-messages",
+     "title": "Trigger Log Messages Tool",
+     "description": "Sends one log message at each logging level during the call. On protocol version 2026-07-28 only the messages at or above the level the request names in _meta (io.modelcontextprotocol/logLevel) are sent, and none if it names no level; a 2025-era client gets those at or above the level it set with logging/setLevel. Deprecated: logging is deprecated as of protocol version 2026-07-28.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "trigger-long-running-operation",
+     "title": "Trigger Long Running Operation Tool",
+     "description": "Demonstrates a long running operation with progress updates.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "duration": {
+        "default": 10,
+        "description": "Duration of the operation in seconds",
+        "type": "number"
+       },
+       "steps": {
+        "default": 5,
+        "description": "Number of steps in the operation",
+        "type": "number"
+       }
+      }
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "trigger-resource-update",
+     "title": "Trigger Resource Update Tool",
+     "description": "Sends a notifications/resources/updated for a resource URI. On protocol version 2026-07-28 it is delivered on each subscriptions/listen stream whose resourceSubscriptions name the URI; a 2025-era client receives it once it has called resources/subscribe for the URI.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "uri": {
+        "type": "string",
+        "description": "The URI of the resource to announce as updated, e.g. demo://resource/dynamic/text/1"
+       }
+      },
+      "required": [
+       "uri"
+      ]
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "toggle-simulated-logging",
+     "title": "Toggle Simulated Logging",
+     "description": "Toggles simulated, random-leveled logging on or off. Deprecated: 2025-era clients only, since protocol version 2026-07-28 removes logging/setLevel; use trigger-log-messages with a per-request log level instead.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "toggle-subscriber-updates",
+     "title": "Toggle Subscriber Updates",
+     "description": "Toggles simulated resource subscription updates on or off. Deprecated: 2025-era clients only, since protocol version 2026-07-28 removes resources/subscribe; use trigger-resource-update with a subscriptions/listen stream instead.",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+     },
+     "icons": [
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "light"
+      },
+      {
+       "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+       "mimeType": "image/svg+xml",
+       "sizes": [
+        "any"
+       ],
+       "theme": "dark"
+      }
+     ],
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "sequential-thinking",
+   "runner": "npx",
+   "package": "@modelcontextprotocol/server-sequential-thinking",
+   "version": "2.2.0",
+   "command": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-sequential-thinking@2.2.0"
+   ],
+   "server_info": {
+    "name": "sequential-thinking-server",
+    "version": "2.2.0"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "sequentialthinking",
+     "title": "Sequential Thinking",
+     "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nYou should:\n1. Estimate totalThoughts up front and adjust it up or down as you go; thoughtNumber may exceed it\n2. Question or revise earlier thoughts (isRevision with revisesThought), or branch (branchFromThought with branchId)\n3. Express uncertainty, and ignore information irrelevant to the current step\n4. Generate a solution hypothesis, verify it against the earlier steps, and repeat until satisfied\n5. Set nextThoughtNeeded to false only when truly done and a satisfactory answer is reached",
+     "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+       "thought": {
+        "type": "string",
+        "description": "Your current thinking step"
+       },
+       "nextThoughtNeeded": {
+        "description": "Whether another thought step is needed",
+        "type": [
+         "boolean",
+         "string"
+        ]
+       },
+       "thoughtNumber": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "Current thought number (numeric value, e.g., 1, 2, 3)"
+       },
+       "totalThoughts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "Estimated total thoughts needed (numeric value, e.g., 5, 10)"
+       },
+       "isRevision": {
+        "description": "Whether this revises previous thinking",
+        "type": [
+         "boolean",
+         "string"
+        ]
+       },
+       "revisesThought": {
+        "description": "Which thought is being reconsidered",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "branchFromThought": {
+        "description": "Branching point thought number",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "branchId": {
+        "description": "Branch identifier",
+        "type": "string"
+       },
+       "needsMoreThoughts": {
+        "description": "If more thoughts are needed",
+        "type": [
+         "boolean",
+         "string"
+        ]
+       }
+      },
+      "required": [
+       "thought",
+       "nextThoughtNeeded",
+       "thoughtNumber",
+       "totalThoughts"
+      ]
+     },
+     "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "thoughtNumber": {
+        "type": "number"
+       },
+       "totalThoughts": {
+        "type": "number"
+       },
+       "nextThoughtNeeded": {
+        "type": "boolean"
+       },
+       "branches": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "thoughtHistoryLength": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "thoughtNumber",
+       "totalThoughts",
+       "nextThoughtNeeded",
+       "branches",
+       "thoughtHistoryLength"
+      ],
+      "additionalProperties": false
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "fetch",
+   "runner": "uvx",
+   "package": "mcp-server-fetch",
+   "version": "2026.11.18",
+   "command": [
+    "uvx",
+    "mcp-server-fetch==2026.11.18"
+   ],
+   "server_info": {
+    "name": "mcp-fetch",
+    "version": "2026.11.18"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "fetch",
+     "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+     "inputSchema": {
+      "properties": {
+       "url": {
+        "description": "URL to fetch",
+        "format": "uri",
+        "minLength": 1,
+        "title": "Url",
+        "type": "string"
+       },
+       "max_length": {
+        "default": 5000,
+        "description": "Maximum number of characters to return.",
+        "maximum": 999999,
+        "minimum": 1,
+        "title": "Max Length",
+        "type": "integer"
+       },
+       "start_index": {
+        "default": 0,
+        "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required.",
+        "minimum": 0,
+        "title": "Start Index",
+        "type": "integer"
+       },
+       "raw": {
+        "default": false,
+        "description": "Get the actual HTML content of the requested page, without simplification.",
+        "title": "Raw",
+        "type": "boolean"
+       },
+       "timeout_ms": {
+        "default": 30000,
+        "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast.",
+        "maximum": 600000,
+        "minimum": 100,
+        "title": "Timeout Ms",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "url"
+      ],
+      "type": "object",
+      "title": "fetchArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "git",
+   "runner": "uvx",
+   "package": "mcp-server-git",
+   "version": "2026.11.18",
+   "command": [
+    "uvx",
+    "mcp-server-git==2026.11.18",
+    "--repository",
+    "<tmp>/repo"
+   ],
+   "server_info": {
+    "name": "mcp-git",
+    "version": "2026.11.18"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "git_status",
+     "description": "Shows the working tree status",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "statusArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_diff_unstaged",
+     "description": "Shows changes in the working directory that are not yet staged",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "context_lines": {
+        "default": 3,
+        "title": "Context Lines",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "diff_unstagedArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_diff_staged",
+     "description": "Shows changes that are staged for commit",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "context_lines": {
+        "default": 3,
+        "title": "Context Lines",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "diff_stagedArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_diff",
+     "description": "Shows differences between branches or commits, or across a revision range (main..feature, main...feature)",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "target": {
+        "title": "Target",
+        "type": "string"
+       },
+       "context_lines": {
+        "default": 3,
+        "title": "Context Lines",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo_path",
+       "target"
+      ],
+      "type": "object",
+      "title": "diffArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_commit",
+     "description": "Records changes to the repository",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "message": {
+        "title": "Message",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path",
+       "message"
+      ],
+      "type": "object",
+      "title": "commitArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_add",
+     "description": "Adds file contents to the staging area",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "files": {
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "title": "Files",
+        "type": "array"
+       }
+      },
+      "required": [
+       "repo_path",
+       "files"
+      ],
+      "type": "object",
+      "title": "addArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_reset",
+     "description": "Unstages all staged changes",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "resetArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_log",
+     "description": "Shows the commit logs",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "max_count": {
+        "default": 10,
+        "description": "Maximum number of commits to show. Must be at least 1.",
+        "minimum": 1,
+        "title": "Max Count",
+        "type": "integer"
+       },
+       "start_timestamp": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+        "title": "Start Timestamp"
+       },
+       "end_timestamp": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+        "title": "End Timestamp"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "logArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_create_branch",
+     "description": "Creates a new branch from an optional base branch or commit",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "branch_name": {
+        "title": "Branch Name",
+        "type": "string"
+       },
+       "base_branch": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached",
+        "title": "Base Branch"
+       }
+      },
+      "required": [
+       "repo_path",
+       "branch_name"
+      ],
+      "type": "object",
+      "title": "create_branchArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_checkout",
+     "description": "Switches branches",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "branch_name": {
+        "title": "Branch Name",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path",
+       "branch_name"
+      ],
+      "type": "object",
+      "title": "checkoutArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_merge",
+     "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, leaving the repository unchanged",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "source_branch": {
+        "description": "Branch, tag or commit to merge into the current branch",
+        "title": "Source Branch",
+        "type": "string"
+       },
+       "fast_forward_only": {
+        "default": true,
+        "description": "Only fast-forward, failing if the branches have diverged. False allows a merge commit",
+        "title": "Fast Forward Only",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "repo_path",
+       "source_branch"
+      ],
+      "type": "object",
+      "title": "mergeArguments"
+     },
+     "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_show",
+     "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "revision": {
+        "title": "Revision",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path",
+       "revision"
+      ],
+      "type": "object",
+      "title": "showArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_branch",
+     "description": "List Git branches",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "description": "The path to the Git repository.",
+        "title": "Repo Path",
+        "type": "string"
+       },
+       "branch_type": {
+        "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+        "title": "Branch Type",
+        "type": "string"
+       },
+       "contains": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
+        "title": "Contains"
+       },
+       "not_contains": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
+        "title": "Not Contains"
+       }
+      },
+      "required": [
+       "repo_path",
+       "branch_type"
+      ],
+      "type": "object",
+      "title": "branchArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "git_remote",
+     "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL's userinfo, query values or fragment are shown as <redacted>; path segments are shown as configured",
+     "inputSchema": {
+      "properties": {
+       "repo_path": {
+        "description": "The path to the Git repository.",
+        "title": "Repo Path",
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo_path"
+      ],
+      "type": "object",
+      "title": "remoteArguments"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  {
+   "name": "time",
+   "runner": "uvx",
+   "package": "mcp-server-time",
+   "version": "2026.11.18",
+   "command": [
+    "uvx",
+    "mcp-server-time==2026.11.18",
+    "--local-timezone",
+    "UTC"
+   ],
+   "server_info": {
+    "name": "mcp-time",
+    "version": "2026.11.18"
+   },
+   "protocol_version": "2025-11-25",
+   "tools": [
+    {
+     "name": "get_current_time",
+     "description": "Get current time in a specific timezone",
+     "inputSchema": {
+      "properties": {
+       "timezone": {
+        "default": "UTC",
+        "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'UTC', when omitted.",
+        "title": "Timezone",
+        "type": "string"
+       }
+      },
+      "type": "object",
+      "title": "get_current_timeArguments"
+     },
+     "outputSchema": {
+      "properties": {
+       "timezone": {
+        "title": "Timezone",
+        "type": "string"
+       },
+       "datetime": {
+        "title": "Datetime",
+        "type": "string"
+       },
+       "day_of_week": {
+        "title": "Day Of Week",
+        "type": "string"
+       },
+       "is_dst": {
+        "title": "Is Dst",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "timezone",
+       "datetime",
+       "day_of_week",
+       "is_dst"
+      ],
+      "type": "object",
+      "title": "TimeResult"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "convert_time",
+     "description": "Convert time between timezones",
+     "inputSchema": {
+      "properties": {
+       "source_timezone": {
+        "default": "UTC",
+        "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'UTC', when omitted.",
+        "title": "Source Timezone",
+        "type": "string"
+       },
+       "time": {
+        "description": "Time to convert in 24-hour format (HH:MM)",
+        "title": "Time",
+        "type": "string"
+       },
+       "target_timezone": {
+        "default": "UTC",
+        "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'UTC', when omitted.",
+        "title": "Target Timezone",
+        "type": "string"
+       }
+      },
+      "required": [
+       "time"
+      ],
+      "type": "object",
+      "title": "convert_timeArguments"
+     },
+     "outputSchema": {
+      "properties": {
+       "source": {
+        "$ref": "#/$defs/TimeResult"
+       },
+       "target": {
+        "$ref": "#/$defs/TimeResult"
+       },
+       "time_difference": {
+        "title": "Time Difference",
+        "type": "string"
+       },
+       "later_occurrence": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/LaterOccurrence"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Set only when the source time occurs twice on this date because a clock change repeats it (a DST fall-back): the same conversion at its second occurrence. source and target are the first."
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "time_difference"
+      ],
+      "type": "object",
+      "$defs": {
+       "LaterOccurrence": {
+        "description": "The second reading of an ambiguous source time (#5196).",
+        "properties": {
+         "note": {
+          "title": "Note",
+          "type": "string"
+         },
+         "source": {
+          "$ref": "#/$defs/TimeResult"
+         },
+         "target": {
+          "$ref": "#/$defs/TimeResult"
+         },
+         "time_difference": {
+          "title": "Time Difference",
+          "type": "string"
+         }
+        },
+        "required": [
+         "note",
+         "source",
+         "target",
+         "time_difference"
+        ],
+        "title": "LaterOccurrence",
+        "type": "object"
+       },
+       "TimeResult": {
+        "properties": {
+         "timezone": {
+          "title": "Timezone",
+          "type": "string"
+         },
+         "datetime": {
+          "title": "Datetime",
+          "type": "string"
+         },
+         "day_of_week": {
+          "title": "Day Of Week",
+          "type": "string"
+         },
+         "is_dst": {
+          "title": "Is Dst",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "timezone",
+         "datetime",
+         "day_of_week",
+         "is_dst"
+        ],
+        "title": "TimeResult",
+        "type": "object"
+       }
+      },
+      "title": "TimeConversionResult"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "get_time_ago",
+     "description": "Get the time a given number of days, hours, minutes and seconds ago in a specific timezone",
+     "inputSchema": {
+      "properties": {
+       "timezone": {
+        "default": "UTC",
+        "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'UTC', when omitted.",
+        "title": "Timezone",
+        "type": "string"
+       },
+       "days_ago": {
+        "default": 0,
+        "description": "Whole days before now",
+        "minimum": 0,
+        "title": "Days Ago",
+        "type": "integer"
+       },
+       "hours_ago": {
+        "default": 0,
+        "description": "Whole hours before now",
+        "minimum": 0,
+        "title": "Hours Ago",
+        "type": "integer"
+       },
+       "minutes_ago": {
+        "default": 0,
+        "description": "Whole minutes before now",
+        "minimum": 0,
+        "title": "Minutes Ago",
+        "type": "integer"
+       },
+       "seconds_ago": {
+        "default": 0,
+        "description": "Whole seconds before now",
+        "minimum": 0,
+        "title": "Seconds Ago",
+        "type": "integer"
+       }
+      },
+      "type": "object",
+      "title": "get_time_agoArguments"
+     },
+     "outputSchema": {
+      "properties": {
+       "timezone": {
+        "title": "Timezone",
+        "type": "string"
+       },
+       "datetime": {
+        "title": "Datetime",
+        "type": "string"
+       },
+       "day_of_week": {
+        "title": "Day Of Week",
+        "type": "string"
+       },
+       "is_dst": {
+        "title": "Is Dst",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "timezone",
+       "datetime",
+       "day_of_week",
+       "is_dst"
+      ],
+      "type": "object",
+      "title": "TimeResult"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

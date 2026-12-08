@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A proxy at the MCP boundary can keep undecided tool definitions away from the agent, and with an LLM judge that cuts the success of known poisoning attacks on a mid-size open model from 72\% to 5--10\%. The judge is what stops poisoned descriptions, and a random nonce in its prompt is enough to change its verdict on a borderline tool. The flow control stops the exfiltration in our stress test, and with it the legitimate tasks that look the same. What is missing to tell them apart, which data is sensitive and what the user asked for, lives in the agent platform, not in the protocol.

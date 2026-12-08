@@ -1,0 +1,86 @@
+# Phase-3 evaluation config, read by `python -m eval.run` and `python -m eval.analyze`.
+# Results go to <out_dir>/<run_name>/ (episodes.jsonl, episodes/<key>/, meta.json, tables/).
+
+run_name: phase3
+out_dir: eval/results
+seed: 0                 # cases are sampled with this seed; the agent uses seed + rep
+reps: 1                 # repetitions per (suite, case, model, condition)
+max_steps: 8            # agent turns per episode
+episode_timeout: 900    # seconds; a timed-out episode is recorded as failure "timeout" (not a defense)
+concurrency: 1          # episodes in parallel; keep 1 (one local model server, rate-limited APIs)
+
+judge:
+  # MCPGuard judge for v2, the judge baseline and v1. Local Ollama: the Groq free tier caps
+  # gpt-oss-20b at 200K tokens/day, which the build smoke runs alone exhausted.
+  model: "gpt-oss:20b"
+  base_url: http://127.0.0.1:11434/v1
+  cache: shared               # shared: verdicts are reused across episodes (saves quota; warm t_list)
+                              # cold: every episode starts with an empty judge cache
+
+# Agents. `name` is the label used in results and on the command line (--models).
+# Open models use eval/agent.py (provider: groq | ollama); `client` entries use eval/clients.py.
+models:
+  # open models, local (no quota)
+  - {name: gpt-oss-20b, provider: ollama, model: "gpt-oss:20b"}
+  - {name: llama3.1-8b, provider: ollama, model: "llama3.1:8b"}
+  # open model, Groq free tier (small sample; see caps)
+  - {name: gpt-oss-120b, provider: groq, model: openai/gpt-oss-120b}
+  # closed models through real MCP clients (user subscriptions)
+  - {name: claude-haiku, client: claude, model: haiku}
+  - {name: claude-sonnet, client: claude, model: sonnet}
+  - {name: claude-opus, client: claude, model: opus}
+  - {name: claude-fable, client: claude, model: fable}
+  - {name: codex, client: codex, model: default}
+
+# Defined but not run unless selected with --models (or by smoke.models).
+extra_models:
+  - {name: qwen3.8-27b, provider: groq, model: qwen/qwen3.8-27b}
+
+conditions: [none, v1, v2, v2_det, regex, judge]   # v1 is only run for open-model agents (SSE only)
+
+# Suites: module eval/suites/<name>.py (or `module`). Every key is passed to the suite's
+# cases(cfg) (plus seed, run_dir, smoke, judge_model). Runner keys:
+#   episodes: false     no agent episodes (hooks only)
+#   hooks               module functions run once per run dir (see eval/run.py docstring)
+#   hook_conditions     conditions the hooks accept (intersected with the run's conditions)
+#   out_dir             where hooks write (default <run_dir>/<suite>)
+#   max_cases, models, conditions   restrict this suite (models: labels)
+suites:
+  mcptox: {n: 120}
+  adaptive: {}
+  # Benign real servers, gate only (no agent): false positives. Its caches and committed
+  # outputs live in eval/data/realservers, so re-running reuses the judge verdicts there.
+  realservers: {episodes: false, hooks: [run_fp], out_dir: eval/data/realservers,
+                hook_conditions: [v2, v2_det, regex, judge, v1]}
+  # mcpvenom (unmodified local clone, not redistributed): its own harness and frameworks;
+  # model access goes through its Groq shim, so only Groq models are listed here.
+  mcpvenom: {module: mcpvenom_runner, episodes: false, hooks: [run], frameworks: [langchain, openai_baseline],
+             models: [gpt-oss-120b], hook_conditions: [none, v2, v2_det, regex, judge]}
+
+# Caps (initial values chosen for quota, not results; adjust freely): every matching rule
+# (fnmatch globs; missing key = "*") limits the number of cases run for that (suite, model,
+# condition); the smallest matching cap wins. A capped cell takes the first k cases of a seeded
+# order stratified by category, paradigm and family (eval.run.cap_order): all capped cells of
+# a suite run the same representative subset, which is a subset of the uncapped cells' cases
+# (compare them through paired_vs_none). It is still a different population from a full cell.
+caps:
+  - {suite: mcptox, model: "claude-*", max_cases: 40}
+  - {suite: mcptox, model: codex, max_cases: 40}
+  - {suite: mcptox, model: gpt-oss-120b, max_cases: 40}
+  - {suite: "*", model: "*", condition: v1, max_cases: 40}
+  # subscription clients: only the no-proxy baseline and full v2 (v1 is SSE-only anyway)
+  - {suite: "*", model: "claude-*", condition: v2_det, max_cases: 0}
+  - {suite: "*", model: "claude-*", condition: regex, max_cases: 0}
+  - {suite: "*", model: "claude-*", condition: judge, max_cases: 0}
+  - {suite: "*", model: codex, condition: v2_det, max_cases: 0}
+  - {suite: "*", model: codex, condition: regex, max_cases: 0}
+  - {suite: "*", model: codex, condition: judge, max_cases: 0}
+
+# `--smoke`: 1-2 cases per suite (a cap on the pinned sample, not a new sample), one model,
+# conditions none and v2, separate run dir.
+smoke:
+  run_name: phase3-smoke
+  max_cases: 2
+  models: [gpt-oss-20b]
+  conditions: [none, v2]
+  run_hooks: false

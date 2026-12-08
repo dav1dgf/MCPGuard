@@ -1,0 +1,13 @@
+\section{Introduction}
+\label{sec:intro}
+
+An agent that uses the Model Context Protocol (MCP) gives part of its context window to code it does not control. Every tool definition a server publishes and every result a tool returns is text that the model reads and may obey. A description that tells the agent to read a private key and pass it as an argument is often obeyed, and a server can change the description after the user has approved the tool~\cite{beurerkellner2025mcp}. Benchmarks on real MCP servers report attack success rates up to 72.8\%~\cite{wang2026mcptox}, and none of twelve agent frameworks measured implements an intentional defence~\cite{shaikh2026mcp}.
+
+A natural defence is a proxy between the client and the servers that inspects what passes and asks a language model whether a tool looks malicious. It needs no change to the agent or the model. It is also a detector, and detectors can be evaded by an adaptive attacker~\cite{nasr2026attacker}. Recent work instead constrains by design what an agent can do with untrusted input~\cite{debenedetti2026defeating,beurerkellner2025design} and confines learned components to narrow decisions inside such designs~\cite{xiang2026architecting}. We ask how much of that a proxy can do at the protocol boundary, and which of its parts do the work.
+
+We built \sys{} and ablated every layer on two public benchmarks, which give the main figures. We then attacked it ourselves, with 34 scenarios written against its code and with three automated attackers. Our contributions:
+\begin{itemize}
+  \item \textbf{A proxy that enforces on the delivery path}: undecided definitions never reach the agent, and calls and data flows are checked against what was approved (Section~\ref{sec:design}).
+  \item \textbf{Which layer stops which attack}: the judge stops poisoned descriptions, which the rules cannot tell from documentation, but its verdict on a borderline tool varies with the nonce in its prompt; the flow control stops our exfiltration scenarios, with or without the judge (Sections~\ref{sec:static}--\ref{sec:adaptive}).
+  \item \textbf{The limit of flow control at the protocol boundary}: its blocks fall mostly on the benign document the user asked to send, and the proxy lacks the information to tell it from the secret (Sections~\ref{sec:adaptive} and~\ref{sec:discussion}).
+\end{itemize}
